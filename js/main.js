@@ -26,11 +26,12 @@ const FEATURED_SESSION = {
 };
 
 const ARTIST_SPOTLIGHT = {
-  name: "Shakin’ Atoms",
-  genre: "Rock",
-  bio: "Shakin’ Atoms is a four piece rock band, with a powerhouse vocalist, that reimagines early 2000’s pop songs as hard rock.",
-  image: "assets/photos/spotlight-shakin-atoms.webp",
-  url: "https://www.facebook.com/share/1b8D6ZNSdE/?mibextid=wwXIfr"
+  name: "Astral Orchard",
+  genre: "Alt rock",
+  bio: "Their eclectic sound is a southern blend of alt rock and dream pop with new wave sensibilities.",
+  note: "Check out their debut single “Home Today” on any streaming platform.",
+  image: "assets/photos/spotlight-astral-orchard.webp",
+  url: "https://www.instagram.com/astralorchardofficial/"
 };
 
 const SESSION_LIBRARY = [];
@@ -484,9 +485,14 @@ function initSpotlight() {
   const name = root.querySelector("[data-spotlight-name]");
   const genre = root.querySelector("[data-spotlight-genre]");
   const bio = root.querySelector("[data-spotlight-bio]");
+  const note = root.querySelector("[data-spotlight-note]");
   if (name) name.textContent = ARTIST_SPOTLIGHT.name || "";
   if (genre) genre.textContent = ARTIST_SPOTLIGHT.genre || "";
   if (bio) bio.textContent = ARTIST_SPOTLIGHT.bio || "";
+  if (note) {
+    note.textContent = ARTIST_SPOTLIGHT.note || "";
+    note.hidden = !ARTIST_SPOTLIGHT.note;
+  }
   if (ARTIST_SPOTLIGHT.url) {
     root.querySelectorAll("[data-spotlight-link]").forEach((link) => {
       link.href = ARTIST_SPOTLIGHT.url;
