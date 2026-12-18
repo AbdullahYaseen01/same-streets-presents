@@ -3,20 +3,20 @@
    Forms open a draft to samestreetspresents@gmail.com in the visitor's email app. */
 
 const UPCOMING_SHOWS = [
-  {
-    title: "Emo Night",
-    date: "2026-12-11",
-    time: "Doors 6:30 PM",
-    place: "Cleveland",
-    venue: "The Art House Project",
-    city: "Cleveland, Tennessee",
-    address: "Old Woolen Mill, 445 Church Street SE, Cleveland, TN 37311",
-    lineup: ["My Captain, My King", "Nectar Collector"],
-    blurb: "My Captain, My King and Nectar Collector are bringing the underground emo energy for a night of heavy sounds and good vibes. Come get in your feels.",
-    admission: "$12 presale · $15 door · All ages",
-    image: "assets/photos/emo-night.webp",
-    tickets: "https://www.simpletix.com/e/emo-night-tickets-300487"
-  }
+  // {
+  //   title: "Show title",
+  //   date: "2026-11-14",
+  //   time: "Doors 6:30 PM",
+  //   place: "Cleveland",
+  //   venue: "Venue name",
+  //   city: "Cleveland, Tennessee",
+  //   address: "Street address",
+  //   lineup: ["Artist One", "Artist Two"],
+  //   blurb: "A short line about the night.",
+  //   admission: "Tickets at the door",
+  //   image: "assets/photos/stage.jpg",
+  //   tickets: "https://example.com/tickets"
+  // }
 ];
 
 const FEATURED_SESSION = {
