@@ -13,6 +13,8 @@ const UPCOMING_SHOWS = [
     lineup: ["Tyson Leamon", "Jack Endelouz", "Anna Pearson"],
     blurb: "Spend a Saturday night with three singer-songwriters at Cepin’s on Central. Come for the artist you know. You might leave with a new favorite.",
     admission: "$12 in advance · $15 at the door",
+    image: "assets/photos/songwriter-night.webp",
+    imageAlt: "Songwriter Night flyer: Tyson Leamon, Anna Pearson and Jack Endelouz, January 30 at Cepin’s on Central. All ages.",
     tickets: "https://www.simpletix.com/e/songwriter-night-tickets-306875"
   }
 ];
@@ -228,7 +230,8 @@ function ticketMarkup(show) {
   const ticketLink = tickets
     ? `<a class="btn btn-primary" href="${esc(tickets)}" target="_blank" rel="noopener noreferrer">Get tickets <span aria-hidden="true">→</span></a>`
     : "";
-  return `<article class="ticket">
+  return `<article class="ticket${show.image ? " has-art" : ""}">
+    ${show.image ? `<div class="ticket-art"><img src="${esc(show.image)}" alt="${esc(show.imageAlt || `${show.title} flyer`)}" width="1024" height="576" decoding="async"></div>` : ""}
     <div class="ticket-date">
       <span>${esc(when.month)}</span>
       <strong>${esc(when.day)}</strong>
