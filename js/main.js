@@ -3,20 +3,18 @@
    Forms open a draft to samestreetspresents@gmail.com in the visitor's email app. */
 
 const UPCOMING_SHOWS = [
-  // {
-  //   title: "Show title",
-  //   date: "2026-11-14",
-  //   time: "Doors 6:30 PM",
-  //   place: "Cleveland",
-  //   venue: "Venue name",
-  //   city: "Cleveland, Tennessee",
-  //   address: "Street address",
-  //   lineup: ["Artist One", "Artist Two"],
-  //   blurb: "A short line about the night.",
-  //   admission: "Tickets at the door",
-  //   image: "assets/photos/stage.jpg",
-  //   tickets: "https://example.com/tickets"
-  // }
+  {
+    title: "Songwriter Night",
+    date: "2027-01-30",
+    time: "Doors at 7 PM",
+    place: "Cleveland",
+    venue: "Cepin’s on Central",
+    city: "Cleveland, TN",
+    lineup: ["Tyson Leamon", "Jack Endelouz", "Anna Pearson"],
+    blurb: "Spend a Saturday night with three singer-songwriters at Cepin’s on Central. Come for the artist you know. You might leave with a new favorite.",
+    admission: "$12 in advance · $15 at the door",
+    tickets: "https://www.simpletix.com/e/songwriter-night-tickets-306875"
+  }
 ];
 
 const FEATURED_SESSION = {
@@ -209,19 +207,24 @@ function initHero() {
 function showDateParts(dateStr) {
   const when = new Date(`${dateStr}T12:00:00`);
   if (Number.isNaN(when.getTime())) {
-    return { month: "Date", day: "—", weekday: dateStr };
+    return { month: "Date", day: "—", weekday: dateStr, full: dateStr };
   }
   return {
     month: when.toLocaleString("en-US", { month: "long" }),
     day: String(when.getDate()),
-    weekday: when.toLocaleString("en-US", { weekday: "long" })
+    weekday: when.toLocaleString("en-US", { weekday: "long" }),
+    full: when.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })
   };
 }
 
 function ticketMarkup(show) {
   const when = showDateParts(show.date);
   const tickets = safeUrl(show.tickets);
-  const blurb = show.blurb || (show.lineup || []).join(" · ");
+  const lineup = (show.lineup || []).join(" · ");
+  const details = [[when.full, show.time], [show.venue, show.city]]
+    .map((line) => esc(line.filter(Boolean).join(" · ")))
+    .filter(Boolean)
+    .join("<br>");
   const ticketLink = tickets
     ? `<a class="btn btn-primary" href="${esc(tickets)}" target="_blank" rel="noopener noreferrer">Get tickets <span aria-hidden="true">→</span></a>`
     : "";
@@ -233,9 +236,12 @@ function ticketMarkup(show) {
     </div>
     <div class="ticket-body">
       <h3>${esc(show.title)}</h3>
-      ${blurb ? `<p class="ticket-venue">${esc(blurb)}</p>` : ""}
+      ${lineup ? `<p class="ticket-lineup">${esc(lineup)}</p>` : ""}
+      ${show.blurb ? `<p class="ticket-venue">${esc(show.blurb)}</p>` : ""}
+      <p class="ticket-lineup">${details}</p>
     </div>
     <div class="ticket-side">
+      ${show.admission ? `<p class="price">${esc(show.admission)}</p>` : ""}
       ${ticketLink}
     </div>
   </article>`;
